@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: GitOps
+  namespace: argocd
+spec:
+  project: default
+  
+  source:
+    repoURL: https://github.com/ARIES5533/Deployment-with-Argocd.git
+    targetRevision: HEAD
+    path: app-manifest
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: my-app
+
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true
+
+    automated:
+      selfHeal: true
+      prune: true
